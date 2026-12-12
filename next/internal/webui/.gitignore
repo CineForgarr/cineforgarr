@@ -1,0 +1,2 @@
+# The built interface is embedded into the Go binary and must be committed.
+!dist/

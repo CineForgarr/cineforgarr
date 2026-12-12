@@ -1,0 +1,114 @@
+/* Cineforgarr design tokens — single source of truth (mirrored in tokens.ts) */
+:root {
+  /* ── Base materials ─────────────────────────── */
+  --cf-obsidian: #0c0b0a;
+  --cf-obsidian-2: #110f0d;
+  --cf-steel: #191715;
+  --cf-steel-2: #1f1c19;
+  --cf-iron: #2a2520;
+  --cf-iron-2: #3a332b;
+  --cf-iron-3: #4d443a;
+
+  /* ── Precious metals & fire ─────────────────── */
+  --cf-gold: #d4af67;
+  --cf-gold-bright: #ecd096;
+  --cf-gold-dim: #8c7444;
+  --cf-gold-deep: #5a4a2c;
+  --cf-inferno: #e85d24;
+  --cf-inferno-deep: #b8401a;
+  --cf-ember: #ffb45c;
+
+  /* ── Parchment text ─────────────────────────── */
+  --cf-parchment: #f0e6d2;
+  --cf-parchment-2: #c9bea9; /* secondary text — 9.9:1 on steel */
+  --cf-parchment-3: #968b7b; /* tertiary text — 5.2:1 on steel */
+
+  /* ── Signal colours ─────────────────────────── */
+  --cf-blood: #a63838;
+  --cf-blood-text: #e07a70;
+  --cf-verdigris: #628c76;
+  --cf-verdigris-text: #8fc1a6;
+  --cf-frost: #8aa1b5; /* paused state */
+
+  /* ── Semantic roles ─────────────────────────── */
+  --cf-bg: var(--cf-obsidian);
+  --cf-surface: var(--cf-steel);
+  --cf-surface-raised: var(--cf-steel-2);
+  --cf-line: rgba(212, 175, 103, 0.16);
+  --cf-line-strong: rgba(212, 175, 103, 0.34);
+  --cf-line-iron: #2f2a24;
+  --cf-text: var(--cf-parchment);
+  --cf-text-2: var(--cf-parchment-2);
+  --cf-text-3: var(--cf-parchment-3);
+  --cf-accent: var(--cf-gold);
+  --cf-heat: var(--cf-inferno);
+  --cf-ok: var(--cf-verdigris-text);
+  --cf-warn: var(--cf-ember);
+  --cf-danger: var(--cf-blood-text);
+  --cf-focus: var(--cf-ember);
+
+  /* ── Signature materials ────────────────────── */
+  --cf-molten: linear-gradient(90deg, #8a2a0e 0%, #e85d24 55%, #ffb45c 92%, #fff1d0 100%);
+  --cf-gilt: linear-gradient(180deg, #f2d9a2 0%, #d4af67 45%, #9c7c42 100%);
+  --cf-glow-ember: 0 0 0 1px rgba(255, 180, 92, 0.35), 0 0 24px -4px rgba(232, 93, 36, 0.55);
+  --cf-glow-gold: 0 0 0 1px rgba(212, 175, 103, 0.4), 0 0 22px -6px rgba(212, 175, 103, 0.5);
+  --cf-shadow-1: 0 1px 0 rgba(255, 235, 200, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.8);
+  --cf-shadow-2: 0 1px 0 rgba(255, 235, 200, 0.05) inset, 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+
+  /* ── Typography ─────────────────────────────── */
+  --cf-font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --cf-font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cf-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --cf-text-2xs: 0.6875rem; /* 11 */
+  --cf-text-xs: 0.75rem;    /* 12 */
+  --cf-text-sm: 0.8125rem;  /* 13 */
+  --cf-text-md: 0.875rem;   /* 14 */
+  --cf-text-lg: 1rem;       /* 16 */
+  --cf-text-xl: 1.25rem;    /* 20 */
+  --cf-text-2xl: 1.625rem;  /* 26 */
+  --cf-text-3xl: 2.25rem;   /* 36 */
+  --cf-text-4xl: clamp(2.25rem, 4.4vw, 3.75rem);
+  --cf-tracking-caps: 0.14em;
+
+  /* ── Space (4px base) ───────────────────────── */
+  --cf-s1: 4px;
+  --cf-s2: 8px;
+  --cf-s3: 12px;
+  --cf-s4: 16px;
+  --cf-s5: 20px;
+  --cf-s6: 24px;
+  --cf-s8: 32px;
+  --cf-s10: 40px;
+  --cf-s12: 48px;
+
+  /* ── Shape: chamfered, never pill-rounded ───── */
+  --cf-chamfer: 10px;
+  --cf-chamfer-sm: 6px;
+  --cf-radius-xs: 2px;
+  --cf-radius-sm: 3px;
+
+  /* ── Motion ─────────────────────────────────── */
+  --cf-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --cf-ease-mech: cubic-bezier(0.65, 0, 0.35, 1);
+  --cf-dur-1: 120ms;
+  --cf-dur-2: 220ms;
+  --cf-dur-3: 420ms;
+
+  /* ── Layout ─────────────────────────────────── */
+  --cf-sidebar: 256px;
+  --cf-topbar: 64px;
+  --cf-bottomnav: 74px;
+  --cf-content-max: 1520px;
+  --cf-z-nav: 40;
+  --cf-z-overlay: 80;
+  --cf-z-toast: 90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cf-dur-1: 0ms;
+    --cf-dur-2: 0ms;
+    --cf-dur-3: 0ms;
+  }
+}

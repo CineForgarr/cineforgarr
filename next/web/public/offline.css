@@ -1,0 +1,5 @@
+:root { color-scheme: dark; color: #e8ddca; background: #100d0b; font: 100%/1.55 system-ui, sans-serif; }
+main { width: min(30rem, calc(100% - 2rem)); margin: 12vh auto; overflow-wrap: anywhere; }
+h1 { font-family: Georgia, serif; color: #ffaa42; }
+a { display: inline-flex; min-height: 44px; align-items: center; color: #e8ddca; }
+a:focus-visible { outline: 2px solid #ffaa42; outline-offset: 4px; }

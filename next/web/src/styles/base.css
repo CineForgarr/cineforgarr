@@ -1,0 +1,220 @@
+/* Base layer: reset, page material, typography primitives, utilities */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--cf-bg);
+  /* Forged-metal grain + low firelight from below */
+  background-image:
+    radial-gradient(120% 60% at 50% 110%, rgba(232, 93, 36, 0.07), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .83 0 0 0 0 .69 0 0 0 0 .4 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+  color: var(--cf-text);
+  font-family: var(--cf-font-body);
+  font-size: var(--cf-text-md);
+  line-height: 1.55;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--cf-gold-bright);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--cf-ember);
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+dl,
+dd {
+  margin: 0;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+code {
+  font-family: var(--cf-font-mono);
+  font-size: 0.92em;
+  color: var(--cf-gold-bright);
+  background: rgba(212, 175, 103, 0.08);
+  padding: 1px 5px;
+  border-radius: var(--cf-radius-xs);
+}
+
+::selection {
+  background: rgba(232, 93, 36, 0.45);
+  color: #fff;
+}
+
+/* Focus: an ember ring that is visible on every surface */
+:focus-visible {
+  outline: 2px solid var(--cf-focus);
+  outline-offset: 2px;
+  border-radius: var(--cf-radius-xs);
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Scrollbars as iron rails */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--cf-iron-2) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cf-iron-2);
+  border: 3px solid var(--cf-bg);
+  border-radius: 8px;
+}
+
+/* ── Typography primitives ───────────────────────── */
+.cf-display {
+  font-family: var(--cf-font-display);
+  font-weight: 600;
+  font-size: var(--cf-text-4xl);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--cf-parchment);
+  text-wrap: balance;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.cf-display em {
+  font-style: normal;
+  background: var(--cf-gilt);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+.cf-display--md {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+}
+
+.cf-type-title {
+  font-family: var(--cf-font-display);
+  font-weight: 600;
+  font-size: var(--cf-text-2xl);
+}
+
+.cf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--cf-font-display);
+  font-size: var(--cf-text-xs);
+  font-weight: 600;
+  letter-spacing: var(--cf-tracking-caps);
+  text-transform: uppercase;
+  color: var(--cf-gold);
+}
+
+.cf-lede {
+  font-size: var(--cf-text-lg);
+  line-height: 1.6;
+  color: var(--cf-text-2);
+  max-width: 56ch;
+}
+.cf-lede b {
+  color: var(--cf-parchment);
+  font-weight: 600;
+}
+
+.cf-mono {
+  font-family: var(--cf-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92em;
+}
+.cf-muted {
+  color: var(--cf-text-3);
+}
+
+.cf-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.cf-skip {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--cf-gold);
+  color: var(--cf-obsidian);
+  font-weight: 700;
+}
+.cf-skip:focus {
+  top: 12px;
+  color: var(--cf-obsidian);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

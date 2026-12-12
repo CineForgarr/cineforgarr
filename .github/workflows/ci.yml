@@ -1,0 +1,75 @@
+name: Candidate CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: candidate-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Reject credential and signing files
+        shell: bash
+        run: |
+          if find . -type f \
+            \( -name '.env*' -o -name 'Local.xcconfig' -o -name '*.p8' \
+               -o -name '*.p12' -o -name '*.cer' -o -name '*.pem' \
+               -o -name '*.mobileprovision' -o -name '*.xcarchive' -o -name '*.ipa' \) \
+            -print -quit | grep -q .; then
+            echo 'Credential, signing, or release artifact found in candidate.' >&2
+            exit 1
+          fi
+
+      - name: Install Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: next/go.mod
+          cache-dependency-path: next/go.sum
+
+      - name: Install pinned Gitleaks CLI
+        run: go install github.com/gitleaks/gitleaks/v8@v8.30.1
+
+      - name: Install Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: next/web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: next/web
+        run: npm ci
+
+      - name: Test web client
+        working-directory: next/web
+        run: npm test
+
+      - name: Build web client
+        working-directory: next/web
+        run: npm run build
+
+      - name: Scan complete source and built web assets
+        run: '$(go env GOPATH)/bin/gitleaks dir . --redact=100'
+
+      - name: Test Go internal packages (short mode)
+        working-directory: next
+        run: go test -short ./internal/...
+
+      - name: Build Go commands
+        working-directory: next
+        run: go build ./cmd/...
+
+      - name: Vet Go packages
+        working-directory: next
+        run: go vet ./...

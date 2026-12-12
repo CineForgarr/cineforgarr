@@ -1,0 +1,12 @@
+{
+  "id": "/",
+  "name": "Cineforgarr — Your library. On autopilot.",
+  "short_name": "Cineforgarr",
+  "description": "Virtual-storage-first media management and automation.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#100D0B",
+  "theme_color": "#100D0B",
+  "icons": []
+}

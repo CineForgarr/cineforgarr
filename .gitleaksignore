@@ -1,0 +1,6 @@
+next/cmd/cineforgarr/discovery_config_test.go:generic-api-key:31
+next/internal/infinidysk/sab_test.go:generic-api-key:15
+next/internal/feeds/feeds_test.go:generic-api-key:323
+next/internal/release/vocab.go:generic-api-key:45
+next/internal/tmdb/client_test.go:generic-api-key:114
+next/web/e2e/usability.mjs:generic-api-key:139
