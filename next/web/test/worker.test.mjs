@@ -78,15 +78,10 @@ test("navigation is network first and falls back without storing operator respon
   assert.deepEqual(offline.touched, [["network", `${origin}/movies/42`], ["read", "/offline.html"], ["read", "/offline.css"]]);
 });
 
-test("manifest points to correctly sized bundled PNGs", async () => {
+test("manifest contains no unverified bundled artwork", async () => {
   const manifest = JSON.parse((await get("manifest.webmanifest")).toString());
   assert.equal(manifest.scope, "/");
   assert.equal(manifest.start_url, "/");
   assert.equal(manifest.display, "standalone");
-  assert.deepEqual(manifest.icons.map(({ sizes }) => sizes), ["192x192", "512x512"]);
-  for (const icon of manifest.icons) {
-    const bytes = await get(icon.src.slice(1));
-    assert.equal(bytes.toString("ascii", 12, 16), "IHDR");
-    assert.equal(`${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`, icon.sizes);
-  }
+  assert.deepEqual(manifest.icons, []);
 });
